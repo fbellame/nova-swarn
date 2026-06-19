@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA SWARM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0; height: 100%;
+    background: radial-gradient(ellipse at 50% 40%, #10142a 0%, #05060f 70%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .cab {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 4px #1a2040,
+      0 0 60px rgba(70, 110, 255, 0.35),
+      0 30px 80px rgba(0, 0, 0, 0.8);
+  }
+  canvas {
+    display: block;
+    height: min(94vh, 124vw);
+    image-rendering: pixelated;
+  }
+  /* scanlines */
+  .cab::before {
+    content: ""; position: absolute; inset: 0;
+    pointer-events: none; border-radius: inherit;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 0 2px,
+      rgba(0,0,0,0.22) 2px 4px
+    );
+  }
+  /* vignette + glass glare */
+  .cab::after {
+    content: ""; position: absolute; inset: 0;
+    pointer-events: none; border-radius: inherit;
+    box-shadow: inset 0 0 110px rgba(0,0,0,0.7);
+    background: linear-gradient(
+      115deg,
+      rgba(255,255,255,0.05) 0%,
+      rgba(255,255,255,0) 30%
+    );
+  }
+</style>
+</head>
+<body>
+  <div class="cab"><canvas id="c" width="480" height="640"></canvas></div>
+  <script src="game.js"></script>
+</body>
+</html>
